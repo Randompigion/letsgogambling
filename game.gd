@@ -19,6 +19,18 @@ var dm = 11
 var blind_num = 0
 var coins = 0
 
+func remove_children(parent) -> void:
+	for child in parent.get_children():
+		parent.remove_child(child)
+		child.queue_free()
+
+func getRank(id:int) -> int:
+	var r = (id % 13) + 1
+	if r == 1:
+		r = 11
+	elif r > 10:
+		r = 10
+	return r
 
 func gen_blind() -> int:
 	# die result and die mult, so could be 11, 22, 33, 44, 55, 66, 77, 88, 99, or 121
@@ -34,10 +46,16 @@ func _ready() -> void:
 	reset()
 
 func reset() -> void:
+	# removes all the cards from both your hand and dealer hand
+	remove_children(hand)
+	remove_children(d_hand) 
+	# resets deck, total, and randomizes rng
 	deck_l = range(52)
 	total = 0
+	score.text = "Current Total: " + str(total)
 	rng.randomize()
 	gen_blind()
+	# draws the 2 dealer cards
 	draw_dealer()
 	draw_dealer()
 
@@ -62,6 +80,8 @@ func _on_btn_hit_button_down() -> void:
 	var card_i = card.instantiate()
 	var sprite: AnimatedSprite2D = card_i.get_node("card")
 	sprite.frame = card_drawn
+	total += getRank(card_drawn)
+	score.text = "Current Total: " + str(total)
 
 	var card_index = hand.get_child_count()
 	var x_step = 30.0 # overlap effect, 30 works best, in my opinion.
@@ -69,6 +89,10 @@ func _on_btn_hit_button_down() -> void:
 
 	card_i.position = Vector2(card_index * x_step, y_offset)
 	hand.add_child(card_i)
+	
+	if total > blind_num:
+		print("you busted!")
+		reset()
 
 func _on_btn_stay_button_down() -> void:
 	pass # Replace with function body.
@@ -93,7 +117,7 @@ func draw_dealer() -> void:
 	var card_i = card.instantiate()
 	var sprite: AnimatedSprite2D = card_i.get_node("card")
 	var card_index = d_hand.get_child_count()
-	if (card_index == 0):
+	if (card_index > 0):
 		sprite.frame = card_drawn
 	else:
 		sprite.frame = 54 # back of card
