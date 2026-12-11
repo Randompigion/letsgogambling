@@ -501,5 +501,7 @@ frame = 54
 
 [node name="hand" type="Node2D" parent="." unique_id=1957440034]
 
+[node name="d_hand" type="Node2D" parent="." unique_id=160546733]
+
 [connection signal="button_down" from="btn_hit" to="." method="_on_btn_hit_button_down"]
 [connection signal="button_down" from="btn_stay" to="." method="_on_btn_stay_button_down"]
