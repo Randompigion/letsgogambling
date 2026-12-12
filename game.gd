@@ -4,7 +4,7 @@ extends Node2D
 const CARD_SCENE = preload("res://card.tscn")
 const CARD_BACK_FRAME := 54
 
-@onready var btn_hit: TextureButton = $btn_hit
+@onready var btn_hit: Button = $btn_hit
 @onready var btn_stay: Button = $btn_stay
 @onready var blind: Label = $blind
 @onready var score: Label = $score
@@ -216,3 +216,15 @@ func draw_dealer() -> int:
 	var pos := Vector2(card_index * 30.0 + 150.0, 70.0)
 	spawn_card(d_hand, frame_to_show, pos)
 	return card_drawn
+
+
+func _on_hit_area_mouse_entered() -> void:
+	$HitArea/HitSprites.play("Glow")
+func _on_hit_area_mouse_exited() -> void:
+	$HitArea/HitSprites.play("Fade")
+
+
+func _on_stay_area_2_mouse_entered() -> void:
+	$StayArea2/StaySprites.play("Glow")
+func _on_stay_area_2_mouse_exited() -> void:
+	$StayArea2/StaySprites.play("Fade")
