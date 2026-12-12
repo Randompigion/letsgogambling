@@ -138,24 +138,7 @@ func finish_round(outcome_text: String, delta_coins: int) -> void:
 	await get_tree().create_timer(1.2).timeout
 	reset()
 
-<<<<<<< Updated upstream
 ## draws a card, and has bust logic
-=======
-func reset() -> void:
-	# removes all the cards from both your hand and dealer hand
-	remove_children(hand)
-	remove_children(d_hand) 
-	# resets deck, total, and randomizes rng
-	deck_l = range(52)
-	total = 0
-	score.text = "Current Total: " + str(total)
-	rng.randomize()
-	gen_blind()
-	# draws the 2 dealer cards
-	draw_dealer()
-	draw_dealer()
-
->>>>>>> Stashed changes
 func _on_btn_hit_button_down() -> void:
 	if is_resolving or coins <= 0:
 		return
@@ -175,24 +158,10 @@ func _on_btn_hit_button_down() -> void:
 		finish_round("Bust!", -wager)
 
 func _on_btn_stay_button_down() -> void:
-<<<<<<< Updated upstream
 	if is_resolving or coins <= 0:
 		return
 	if d_hand.get_child_count() == 0:
 		reset()
-=======
-	print("pass")
-	pass # Replace with function body.
-
-
-# -- dealer stuff --
-var hidden_card = 0
-
-func draw_dealer() -> void:
-	if deck_l.is_empty():
-		# shouldn't happen
-		print("Deck is empty!")
->>>>>>> Stashed changes
 		return
 	
 	var wager := sync_bet_size()
@@ -244,27 +213,6 @@ func draw_dealer() -> int:
 		frame_to_show = CARD_BACK_FRAME
 		hidden_card = card_drawn
 	
-<<<<<<< Updated upstream
 	var pos := Vector2(card_index * 30.0 + 150.0, 70.0)
 	spawn_card(d_hand, frame_to_show, pos)
 	return card_drawn
-=======
-	var x_offset = 150.0 # ammount to the right of deck
-	var x_step = 30.0 # overlap effect, 30 works best, in my opinion.
-	var y_offset = 70.0 # how far below the cards are from the deck.
-
-	card_i.position = Vector2(card_index * x_step + x_offset, y_offset)
-	d_hand.add_child(card_i)
-
-
-func _on_stand_area_mouse_entered() -> void:
-	$StandArea/CollisionShape2D/Stand.play("Glow")
-func _on_stand_area_mouse_exited() -> void:
-	$StandArea/CollisionShape2D/Stand.play("Fade")
-
-
-func _on_hit_area_2d_mouse_entered() -> void:
-	$HitArea2D/CollisionShape2D/Hit.play("Glow")
-func _on_hit_area_2d_mouse_exited() -> void:
-	$HitArea2D/CollisionShape2D/Hit.play("Fade")
->>>>>>> Stashed changes
