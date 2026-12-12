@@ -4,7 +4,7 @@ extends Node2D
 const CARD_SCENE = preload("res://card.tscn")
 const CARD_BACK_FRAME := 54
 
-@onready var btn_hit: Button = $btn_hit
+#@onready var btn_hit: Button = $btn_hit
 @onready var btn_stay: Button = $btn_stay
 @onready var blind: Label = $blind
 @onready var score: Label = $score
@@ -13,6 +13,7 @@ const CARD_BACK_FRAME := 54
 @onready var money: Label = $money
 @onready var d_hand: Node2D = $d_hand
 @onready var bet_size_input: LineEdit = $bet_size_input
+@onready var d_score: Label = $d_score
 
 var deck_l: Array[int] = []
 var total := 0
@@ -79,7 +80,7 @@ func update_hud() -> void:
 
 ## used to toggle hit,stay,and bet_size input
 func set_controls_enabled(enabled: bool) -> void:
-	btn_hit.disabled = not enabled
+	#btn_hit.disabled = not enabled
 	btn_stay.disabled = not enabled
 	bet_size_input.editable = enabled
 
@@ -129,12 +130,12 @@ func spawn_card(parent: Node2D, frame_id: int, pos: Vector2) -> Node2D:
 	return card_i
 
 ## [todo] shows outcome
-func finish_round(outcome_text: String, delta_coins: int) -> void:
+func finish_round(outcome_text: String, delta_coins: int, dt: int = 0) -> void:
 	is_resolving = true
 	set_controls_enabled(false)
 	coins += delta_coins
 	update_hud()
-	score.text = outcome_text + " (" + str(total) + "/" + str(blind_num) + ")"
+	score.text = outcome_text + " (" + str(total) + " vrs " + str(dt) + ")"
 	await get_tree().create_timer(1.2).timeout
 	reset()
 
@@ -180,7 +181,10 @@ func _on_btn_stay_button_down() -> void:
 		if c_sprite != null:
 			dealer_total += get_rank(c_sprite.frame)
 	
+	d_score.text = "dealer Total: " + str(dealer_total)
+	
 	# draw until dealer wins, or busts
+	var w = 0.3
 	var dealer_stop := mini(blind_num, maxi(total, 17))
 	while dealer_total < dealer_stop and not deck_l.is_empty():
 		var drawn_id := draw_card_id()
@@ -189,16 +193,19 @@ func _on_btn_stay_button_down() -> void:
 		var card_index := d_hand.get_child_count()
 		spawn_card(d_hand, drawn_id, Vector2(card_index * 30.0 + 150.0, 70.0))
 		dealer_total += get_rank(drawn_id)
+		d_score.text = "dealer Total: " + str(dealer_total)
+		await get_tree().create_timer(w).timeout
+		w -= 0.05
 	
 	# result logic
 	if dealer_total > blind_num:
-		finish_round("Dealer bust! You win", wager)
+		finish_round("Dealer bust! You win", wager, dealer_total)
 	elif total > dealer_total:
-		finish_round("You win!", wager)
+		finish_round("You win!", wager, dealer_total)
 	elif dealer_total > total:
-		finish_round("Dealer wins", -wager)
+		finish_round("Dealer wins", -wager, dealer_total)
 	else:
-		finish_round("Push (Tie)", 0)
+		finish_round("Push (Tie)", 0, dealer_total)
 
 
 ## draws a card for the dealer
@@ -212,7 +219,10 @@ func draw_dealer() -> int:
 	if card_index == 0:
 		frame_to_show = CARD_BACK_FRAME
 		hidden_card = card_drawn
-	
+	else:
+		var dealer_total = get_rank(frame_to_show)
+		d_score.text = "dealer Total: " + str(dealer_total)
+		
 	var pos := Vector2(card_index * 30.0 + 150.0, 70.0)
 	spawn_card(d_hand, frame_to_show, pos)
 	return card_drawn
