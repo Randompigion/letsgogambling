@@ -2,7 +2,113 @@
 
 [ext_resource type="Texture2D" uid="uid://dak3h7fu2qrn2" path="res://Poker cards 1.3/1.2 Poker cards.png" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://ck8efpvqu87y0" path="res://game.gd" id="1_e2o6t"]
+<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://bvyimttdyjgxp" path="res://hit.png" id="3_feb5d"]
+=======
+[ext_resource type="Texture2D" uid="uid://fb522crbyao3" path="res://Icons/Stand/stand.png" id="2_eow3j"]
+[ext_resource type="Texture2D" uid="uid://i5vhtu004hd5" path="res://Icons/Stand/standGlow1.png" id="3_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://ckx60qp046o1v" path="res://Icons/Stand/standGlow2.png" id="4_vef74"]
+[ext_resource type="Texture2D" uid="uid://di70fk31a08vw" path="res://Icons/Stand/standGlow3.png" id="5_hve3p"]
+[ext_resource type="Texture2D" uid="uid://dmvkohnpmp5wy" path="res://Icons/Stand/standGlow4.png" id="6_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://bxnudpvn1py2k" path="res://Icons/Hit/hitGlow4.png" id="7_iotsf"]
+[ext_resource type="Texture2D" uid="uid://f8kcpngbil2k" path="res://Icons/Hit/hitGlow3.png" id="8_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://dst3qesdj27td" path="res://Icons/Hit/hitGlow2.png" id="9_215e1"]
+[ext_resource type="Texture2D" uid="uid://ds56elvufk1bk" path="res://Icons/Hit/Hit.png" id="10_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://d3vo3g6laek6a" path="res://Icons/Hit/hitGlow1.png" id="11_80cx4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pc3i1"]
+radius = 86.0
+height = 246.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pc3i1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mfdv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hve3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vef74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j5wjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_eow3j")
+}],
+"loop": 0,
+"name": &"Fade",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_eow3j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j5wjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vef74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_hve3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mfdv2")
+}],
+"loop": 0,
+"name": &"Glow",
+"speed": 16.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3b47u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_iotsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lc2xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_215e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_7sc4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_80cx4")
+}],
+"loop": 0,
+"name": &"Fade",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_7sc4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_80cx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_215e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lc2xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lc2xo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iotsf")
+}],
+"loop": 0,
+"name": &"Glow",
+"speed": 16.0
+}]
+>>>>>>> Stashed changes
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2o6t"]
 atlas = ExtResource("1_80nbo")
@@ -449,6 +555,7 @@ animations = [{
 [node name="Node2D" type="Node2D" unique_id=1911159280]
 script = ExtResource("1_e2o6t")
 
+<<<<<<< Updated upstream
 [node name="btn_hit" type="TextureButton" parent="." unique_id=1757425720]
 offset_left = 923.0
 offset_top = 201.0
@@ -458,14 +565,59 @@ texture_normal = ExtResource("3_feb5d")
 ignore_texture_size = true
 stretch_mode = 5
 
+=======
+>>>>>>> Stashed changes
 [node name="btn_stay" type="Button" parent="." unique_id=70339893]
-offset_left = 922.0
-offset_top = 27.0
-offset_right = 1109.0
-offset_bottom = 192.0
+offset_left = 937.00006
+offset_top = 59.000008
+offset_right = 1112.8726
+offset_bottom = 131.0
+rotation = 0.13910188
 theme_override_font_sizes/font_size = 64
-text = "STAY
-"
+
+[node name="StandArea" type="Area2D" parent="." unique_id=80486654]
+position = Vector2(928, 25)
+rotation = 0.01669161
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StandArea" unique_id=2120109556]
+position = Vector2(92, 81)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_pc3i1")
+
+[node name="Stand" type="AnimatedSprite2D" parent="StandArea/CollisionShape2D" unique_id=2043523294]
+position = Vector2(-11, 3)
+rotation = -1.5707964
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_pc3i1")
+animation = &"Fade"
+frame_progress = 1.0
+
+[node name="btn_hit" type="Button" parent="." unique_id=800106937]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 924.0
+offset_top = 259.00006
+offset_right = 1093.2323
+offset_bottom = 359.1654
+rotation = -0.27683276
+theme_override_font_sizes/font_size = 64
+
+[node name="HitArea2D" type="Area2D" parent="." unique_id=469916945]
+position = Vector2(920, 200)
+rotation = 0.01669161
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea2D" unique_id=296199286]
+position = Vector2(92, 81)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_pc3i1")
+
+[node name="Hit" type="AnimatedSprite2D" parent="HitArea2D/CollisionShape2D" unique_id=1742302212]
+position = Vector2(9.251331, -13.521038)
+rotation = -1.37063
+scale = Vector2(0.28, 0.28)
+sprite_frames = SubResource("SpriteFrames_3b47u")
+animation = &"Glow"
+frame = 5
+frame_progress = 1.0
 
 [node name="blind" type="Label" parent="." unique_id=119847286]
 offset_left = 18.0
@@ -521,5 +673,9 @@ frame = 54
 
 [node name="d_hand" type="Node2D" parent="." unique_id=160546733]
 
-[connection signal="button_down" from="btn_hit" to="." method="_on_btn_hit_button_down"]
 [connection signal="button_down" from="btn_stay" to="." method="_on_btn_stay_button_down"]
+[connection signal="mouse_entered" from="StandArea" to="." method="_on_stand_area_mouse_entered"]
+[connection signal="mouse_exited" from="StandArea" to="." method="_on_stand_area_mouse_exited"]
+[connection signal="button_down" from="btn_hit" to="." method="_on_btn_hit_button_down"]
+[connection signal="mouse_entered" from="HitArea2D" to="." method="_on_hit_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="HitArea2D" to="." method="_on_hit_area_2d_mouse_exited"]
