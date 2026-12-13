@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cw0rgjpd6lv2b" path="res://Icons/Dealer.png" id="18_jas5c"]
 [ext_resource type="Texture2D" uid="uid://c20vvngyqkpox" path="res://Icons/Blind.png" id="19_q4elr"]
 [ext_resource type="VideoStream" uid="uid://bihbjik5y2ut" path="res://newbgogv.ogv" id="20_gpdgl"]
+[ext_resource type="Material" uid="uid://b0bly3a2eovw8" path="res://bg.tres" id="21_o1sk1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pq5nd"]
 animations = [{
@@ -973,6 +974,13 @@ offset_right = 1152.0
 offset_bottom = 657.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1032942697]
+z_index = -99
+material = ExtResource("21_o1sk1")
+offset_right = 1139.0
+offset_bottom = 684.0
+mouse_filter = 2
 
 [connection signal="mouse_entered" from="HitArea" to="." method="_on_hit_area_mouse_entered"]
 [connection signal="mouse_exited" from="HitArea" to="." method="_on_hit_area_mouse_exited"]
