@@ -14,6 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://fb522crbyao3" path="res://Icons/Stand/stand.png" id="11_80cx4"]
 [ext_resource type="AudioStream" uid="uid://c02rocbhvt0qx" path="res://dec jam sfx card .mp3" id="13_lc2xo"]
 [ext_resource type="AudioStream" uid="uid://ye43kqejat7p" path="res://Icons/Music.mp3" id="14_215e1"]
+[ext_resource type="Texture2D" uid="uid://bco0bm52asec1" path="res://Icons/Money.png" id="15_7sc4i"]
+[ext_resource type="Texture2D" uid="uid://0rgmlbe4ju" path="res://Icons/bust.png" id="16_80cx4"]
+[ext_resource type="Texture2D" uid="uid://7wopwvt1wv5s" path="res://Icons/Total.png" id="17_boyg6"]
+[ext_resource type="Texture2D" uid="uid://cw0rgjpd6lv2b" path="res://Icons/Dealer.png" id="18_e36ub"]
+[ext_resource type="Texture2D" uid="uid://c20vvngyqkpox" path="res://Icons/Blind.png" id="19_hb5m1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pq5nd"]
 animations = [{
@@ -551,6 +556,163 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_e8heu"]
+resource_name = "Busted"
+length = 1.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bust:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bust:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.6143559, 0.20245819, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bust:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.6, 0.7, 1, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.505, 0.505), Vector2(0.8, 0.8), Vector2(1, 1), Vector2(1, 1), Vector2(2.62, 2.62)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bust:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(559.00006, 77), Vector2(583.99994, 331), Vector2(583.99994, 310)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bust:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.3403392, 0.25481808, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bust:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rvswv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bust:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bust:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.6143559]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bust:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bust:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(559.00006, 77)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bust:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bust:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_boyg6"]
+_data = {
+&"Busted": SubResource("Animation_e8heu"),
+&"RESET": SubResource("Animation_rvswv")
+}
+
 [node name="Node2D" type="Node2D" unique_id=1911159280]
 script = ExtResource("1_e2o6t")
 
@@ -607,57 +769,76 @@ text = "
 "
 
 [node name="blind" type="Label" parent="." unique_id=119847286]
-offset_left = 18.0
-offset_top = 14.0
-offset_right = 686.0
-offset_bottom = 193.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 589.0
+offset_top = 162.0
+offset_right = 850.0
+offset_bottom = 255.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "Current Blind: 21
 "
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="money" type="Label" parent="." unique_id=187776735]
-offset_left = 18.0
-offset_top = 112.0
-offset_right = 686.0
-offset_bottom = 291.0
-theme_override_font_sizes/font_size = 32
-text = "money: 100$
-"
+z_index = 756
+offset_left = 884.0
+offset_top = 454.0
+offset_right = 1107.0
+offset_bottom = 633.0
+theme_override_colors/font_color = Color(0.21330497, 0.9051928, 0.015668292, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.092965804, 0.4676605, 0.006667938, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 27
+theme_override_constants/shadow_outline_size = 46
+theme_override_font_sizes/font_size = 78
+text = "1000$"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="score" type="Label" parent="." unique_id=1943560957]
-offset_left = 15.0
-offset_top = 46.0
-offset_right = 257.0
-offset_bottom = 139.0
+offset_left = 357.0
+offset_top = 163.0
+offset_right = 599.0
+offset_bottom = 256.0
 theme_override_font_sizes/font_size = 32
 text = "Current Total: 0
 "
 
 [node name="d_score" type="Label" parent="." unique_id=2002545233]
-offset_left = 15.0
-offset_top = 81.0
-offset_right = 257.0
-offset_bottom = 174.0
+offset_left = 135.0
+offset_top = 194.0
+offset_right = 377.0
+offset_bottom = 287.0
 theme_override_font_sizes/font_size = 32
-text = "dealer Total: 0
+text = "Dealer Total: 0
 "
 
 [node name="bet_size_label" type="Label" parent="." unique_id=1301519395]
-offset_left = 21.0
-offset_top = 143.0
-offset_right = 263.0
-offset_bottom = 236.0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 420.0
+offset_bottom = 99.0
 theme_override_font_sizes/font_size = 32
-text = "bet size: 
+text = "Wanna bet?
 "
 
 [node name="bet_size_input" type="LineEdit" parent="." unique_id=1594668579]
-offset_left = 159.0
-offset_top = 155.0
-offset_right = 271.0
-offset_bottom = 186.0
-text = "20"
+offset_left = 46.0
+offset_top = 47.0
+offset_right = 158.0
+offset_bottom = 78.0
+text = "0"
 placeholder_text = "bet size"
+alignment = 1
 
 [node name="deck" type="AnimatedSprite2D" parent="." unique_id=309768521]
 position = Vector2(77.00001, 278)
@@ -677,6 +858,55 @@ volume_db = -15.219
 stream = ExtResource("14_215e1")
 autoplay = true
 parameters/looping = false
+
+[node name="Money" type="Sprite2D" parent="." unique_id=177782250]
+position = Vector2(1010.0001, 525.00006)
+rotation = 0.30194196
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("15_7sc4i")
+
+[node name="Money3" type="Sprite2D" parent="." unique_id=404169826]
+position = Vector2(904, 619)
+rotation = 0.0052359877
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("15_7sc4i")
+
+[node name="Money2" type="Sprite2D" parent="." unique_id=771776133]
+position = Vector2(870, 466.99997)
+rotation = -0.24085544
+scale = Vector2(0.105, 0.105)
+texture = ExtResource("15_7sc4i")
+
+[node name="Money4" type="Sprite2D" parent="." unique_id=177333829]
+position = Vector2(1091.0001, 636)
+rotation = -0.5427974
+scale = Vector2(0.105, 0.105)
+texture = ExtResource("15_7sc4i")
+
+[node name="Bust" type="Sprite2D" parent="." unique_id=332234519]
+visible = false
+position = Vector2(559.00006, 77)
+scale = Vector2(0.2, 0.2)
+skew = 0.6143559
+texture = ExtResource("16_80cx4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1100897057]
+libraries/ = SubResource("AnimationLibrary_boyg6")
+
+[node name="Total" type="Sprite2D" parent="." unique_id=1939381573]
+position = Vector2(469.00003, 91)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("17_boyg6")
+
+[node name="Dealer" type="Sprite2D" parent="." unique_id=615568692]
+position = Vector2(240.00002, 222)
+scale = Vector2(0.19384474, 0.14)
+texture = ExtResource("18_e36ub")
+
+[node name="Blind" type="Sprite2D" parent="." unique_id=483193260]
+position = Vector2(708, 80)
+scale = Vector2(0.175, 0.175)
+texture = ExtResource("19_hb5m1")
 
 [connection signal="mouse_entered" from="HitArea" to="." method="_on_hit_area_mouse_entered"]
 [connection signal="mouse_exited" from="HitArea" to="." method="_on_hit_area_mouse_exited"]

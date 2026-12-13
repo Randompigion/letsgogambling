@@ -75,8 +75,8 @@ func gen_blind() -> int:
 
 ## updates player total and money
 func update_hud() -> void:
-	score.text = "Current Total: " + str(total)
-	money.text = "money: " + str(coins) + "$"
+	score.text = "Your Total: " + str(total)
+	money.text = str(coins) + "$"
 
 ## used to toggle hit,stay,and bet_size input
 func set_controls_enabled(enabled: bool) -> void:
@@ -137,7 +137,7 @@ func finish_round(outcome_text: String, delta_coins: int, dt: int = 0) -> void:
 	set_controls_enabled(false)
 	coins += delta_coins
 	update_hud()
-	score.text = outcome_text + " (" + str(total) + " vrs " + str(dt) + ")"
+	score.text = outcome_text + " (" + str(total) + " vs " + str(dt) + ")"
 	await get_tree().create_timer(1.2).timeout
 	reset()
 
@@ -159,6 +159,7 @@ func _on_btn_hit_button_down() -> void:
 	
 	if total > blind_num:
 		finish_round("Bust!", -wager)
+		$AnimationPlayer.play("Busted")
 
 func _on_btn_stay_button_down() -> void:
 	if is_resolving or coins <= 0:
@@ -183,7 +184,7 @@ func _on_btn_stay_button_down() -> void:
 		if c_sprite != null:
 			dealer_total += get_rank(c_sprite.frame)
 	
-	d_score.text = "dealer Total: " + str(dealer_total)
+	d_score.text = "Dealer Total: " + str(dealer_total)
 	
 	# draw until dealer wins, or busts
 	var w = 0.3
