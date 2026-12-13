@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c02rocbhvt0qx"
+path="res://.godot/imported/dec jam sfx card .mp3-09b4a33c5889b95611a874492f49e119.mp3str"
+
+[deps]
+
+source_file="res://dec jam sfx card .mp3"
+dest_files=["res://.godot/imported/dec jam sfx card .mp3-09b4a33c5889b95611a874492f49e119.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

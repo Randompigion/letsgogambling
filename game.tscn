@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://ckx60qp046o1v" path="res://Icons/Stand/standGlow2.png" id="9_215e1"]
 [ext_resource type="Texture2D" uid="uid://i5vhtu004hd5" path="res://Icons/Stand/standGlow1.png" id="10_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://fb522crbyao3" path="res://Icons/Stand/stand.png" id="11_80cx4"]
+[ext_resource type="AudioStream" uid="uid://c02rocbhvt0qx" path="res://dec jam sfx card .mp3" id="13_lc2xo"]
+[ext_resource type="AudioStream" uid="uid://ye43kqejat7p" path="res://Icons/Music.mp3" id="14_215e1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pq5nd"]
 animations = [{
@@ -554,6 +556,7 @@ script = ExtResource("1_e2o6t")
 
 [node name="HitArea" type="Area2D" parent="." unique_id=1208948562]
 position = Vector2(923, 201)
+scale = Vector2(1.1, 1.1)
 
 [node name="HitSprites" type="AnimatedSprite2D" parent="HitArea" unique_id=526586937]
 position = Vector2(98, 85)
@@ -573,7 +576,7 @@ self_modulate = Color(1, 1, 1, 0)
 offset_left = 930.94214
 offset_top = 270.01608
 offset_right = 1082.0621
-offset_bottom = 340.19836
+offset_bottom = 379.7972
 rotation = -0.44072554
 
 [node name="StayArea2" type="Area2D" parent="." unique_id=1961346509]
@@ -665,6 +668,15 @@ frame = 54
 [node name="hand" type="Node2D" parent="." unique_id=1957440034]
 
 [node name="d_hand" type="Node2D" parent="." unique_id=160546733]
+
+[node name="CardNoise" type="AudioStreamPlayer" parent="." unique_id=57454142]
+stream = ExtResource("13_lc2xo")
+volume_db = -15.219
+
+[node name="BG" type="AudioStreamPlayer" parent="." unique_id=441454727]
+stream = ExtResource("14_215e1")
+autoplay = true
+parameters/looping = false
 
 [connection signal="mouse_entered" from="HitArea" to="." method="_on_hit_area_mouse_entered"]
 [connection signal="mouse_exited" from="HitArea" to="." method="_on_hit_area_mouse_exited"]

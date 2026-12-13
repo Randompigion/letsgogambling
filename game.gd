@@ -121,6 +121,8 @@ func draw_card_id() -> int:
 func spawn_card(parent: Node2D, frame_id: int, pos: Vector2) -> Node2D:
 	var card_i: Node2D = CARD_SCENE.instantiate()
 	var sprite := card_i.get_node_or_null("card") as AnimatedSprite2D
+	$CardNoise.pitch_scale = randf_range(0.9,1.1)
+	$CardNoise.play()
 	if sprite != null:
 		sprite.frame = frame_id
 	else:
