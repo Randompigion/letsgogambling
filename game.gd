@@ -23,6 +23,8 @@ var coins := 100
 var bet_size := 20
 var hidden_card := 0
 var is_resolving := false
+var round_bet := 0
+var bet_locked := false
 
 ## complete reset at game load
 func _ready() -> void:
@@ -49,6 +51,14 @@ func sync_bet_size() -> int:
 	bet_size = clampi(parsed, 1, coins)
 	bet_size_input.text = str(bet_size)
 	return bet_size
+
+## locks bet after first hit
+func lock_bet() -> int:
+	if not bet_locked:
+		round_bet = sync_bet_size()
+		bet_locked = true
+		bet_size_input.editable = false
+	return round_bet
 
 ## used to clear all cards from a hand
 func clear_children(parent: Node) -> void:
@@ -87,6 +97,7 @@ func set_controls_enabled(enabled: bool) -> void:
 ## resets hands inbetween rounds
 func reset() -> void:
 	is_resolving = false
+	bet_locked = false
 	clear_children(hand)
 	clear_children(d_hand)
 
@@ -145,7 +156,7 @@ func finish_round(outcome_text: String, delta_coins: int, dt: int = 0) -> void:
 func _on_btn_hit_button_down() -> void:
 	if is_resolving or coins <= 0:
 		return
-	var wager := sync_bet_size()
+	var wager := lock_bet()
 	var card_drawn := draw_card_id()
 	if card_drawn == -1:
 		return
@@ -168,7 +179,7 @@ func _on_btn_stay_button_down() -> void:
 		reset()
 		return
 	
-	var wager := sync_bet_size()
+	var wager := lock_bet()
 	is_resolving = true
 	set_controls_enabled(false)
 	
