@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0bly3a2eovw8"]
+
+[ext_resource type="Shader" uid="uid://bwv8uqb4vnq01" path="res://bg.gdshader" id="1_1dy31"]
+
+[resource]
+shader = ExtResource("1_1dy31")
