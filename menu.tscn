@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://u12v0uncyi"]
+
+[ext_resource type="VideoStream" uid="uid://bihbjik5y2ut" path="res://newbgogv.ogv" id="1_lti8b"]
+[ext_resource type="Script" path="res://menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" path="res://Icons/normal.png" id="2_4hy44"]
+[ext_resource type="Texture2D" path="res://Icons/UpTheAnte.png" id="3_ytr4m"]
+
+[node name="Menu" type="Node2D" unique_id=315118064]
+script = ExtResource("1_mae5d")
+
+[node name="Normal" type="Button" parent="." unique_id=328539298]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 751.0
+offset_top = 53.0
+offset_right = 1124.0
+offset_bottom = 279.0
+text = "This is a button"
+
+[node name="Normal" type="Sprite2D" parent="Normal" unique_id=735621438]
+position = Vector2(193.00003, 101.00004)
+scale = Vector2(0.40388167, 0.40388167)
+texture = ExtResource("2_4hy44")
+
+[node name="Ante" type="Button" parent="." unique_id=542898173]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 703.0
+offset_top = 333.0
+offset_right = 1076.0
+offset_bottom = 559.0
+text = "This is a button"
+
+[node name="Normal" type="Sprite2D" parent="Ante" unique_id=1518509687]
+position = Vector2(193.00003, 101.00004)
+scale = Vector2(0.40388167, 0.40388167)
+texture = ExtResource("3_ytr4m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2047350798]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 657.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1528733633]
+visible = false
+z_index = -999
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+stream = ExtResource("1_lti8b")
+speed_scale = 0.5
+autoplay = true
+loop = true
+buffering_msec = 1000
+
+[connection signal="pressed" from="Normal" to="." method="_on_normal_pressed"]
+[connection signal="pressed" from="Ante" to="." method="_on_ante_pressed"]

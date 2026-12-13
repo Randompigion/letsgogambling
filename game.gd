@@ -28,6 +28,9 @@ var bet_locked := false
 
 ## complete reset at game load
 func _ready() -> void:
+	%ColorRect.modulate.a = 1.0
+	var tween = create_tween()
+	tween.tween_property($ColorRect,"modulate:a", 0.0, 0.5)
 	rng.randomize()
 	coins = 100
 	bet_size_input.text = str(bet_size)

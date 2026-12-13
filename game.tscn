@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://7wopwvt1wv5s" path="res://Icons/Total.png" id="17_boyg6"]
 [ext_resource type="Texture2D" uid="uid://cw0rgjpd6lv2b" path="res://Icons/Dealer.png" id="18_e36ub"]
 [ext_resource type="Texture2D" uid="uid://c20vvngyqkpox" path="res://Icons/Blind.png" id="19_hb5m1"]
+[ext_resource type="VideoStream" uid="uid://bihbjik5y2ut" path="res://newbgogv.ogv" id="20_e36ub"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pq5nd"]
 animations = [{
@@ -953,6 +954,25 @@ texture = ExtResource("18_e36ub")
 position = Vector2(823, 51)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("19_hb5m1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1290757831]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 657.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2066773132]
+z_index = -999
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+stream = ExtResource("20_e36ub")
+speed_scale = 0.5
+autoplay = true
+loop = true
+buffering_msec = 1000
 
 [connection signal="mouse_entered" from="HitArea" to="." method="_on_hit_area_mouse_entered"]
 [connection signal="mouse_exited" from="HitArea" to="." method="_on_hit_area_mouse_exited"]
