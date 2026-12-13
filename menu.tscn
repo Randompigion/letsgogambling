@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://u12v0uncyi"]
 
 [ext_resource type="VideoStream" uid="uid://bihbjik5y2ut" path="res://newbgogv.ogv" id="1_lti8b"]
-[ext_resource type="Script" path="res://menu.gd" id="1_mae5d"]
-[ext_resource type="Texture2D" path="res://Icons/normal.png" id="2_4hy44"]
-[ext_resource type="Texture2D" path="res://Icons/UpTheAnte.png" id="3_ytr4m"]
+[ext_resource type="Script" uid="uid://bxyw4u2kf2wmg" path="res://menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://b6h4x82ly16vi" path="res://Icons/normal.png" id="2_4hy44"]
+[ext_resource type="Texture2D" uid="uid://cfrktl8ehjcgi" path="res://Icons/UpTheAnte.png" id="3_ytr4m"]
 
 [node name="Menu" type="Node2D" unique_id=315118064]
 script = ExtResource("1_mae5d")
@@ -43,7 +43,6 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1528733633]
-visible = false
 z_index = -999
 offset_right = 40.0
 offset_bottom = 40.0
