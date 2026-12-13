@@ -114,6 +114,21 @@ animations = [{
 radius = 73.73348
 height = 238.11292
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e36ub"]
+bg_color = Color(0, 0.7490196, 0.16078432, 0.64705884)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0.5176471, 0.57254905, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 9
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_e2o6t"]
 atlas = ExtResource("1_80nbo")
 region = Rect2(0, 0, 48, 64)
@@ -722,6 +737,7 @@ scale = Vector2(1.1, 1.1)
 
 [node name="HitSprites" type="AnimatedSprite2D" parent="HitArea" unique_id=526586937]
 position = Vector2(98, 85)
+rotation = 0.3228859
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_pq5nd")
 animation = &"Fade"
@@ -774,15 +790,21 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 589.0
-offset_top = 162.0
-offset_right = 850.0
-offset_bottom = 255.0
+offset_left = 697.0
+offset_top = 66.0
+offset_right = 958.0
+offset_bottom = 207.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "Current Blind: 21
-"
+theme_override_colors/font_color = Color(0.9843137, 0.7882353, 0.17254902, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.9607843, 0.18039216, 0.23137255, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 36
+theme_override_font_sizes/font_size = 40
+text = "21"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -805,37 +827,60 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="score" type="Label" parent="." unique_id=1943560957]
-offset_left = 357.0
-offset_top = 163.0
-offset_right = 599.0
-offset_bottom = 256.0
-theme_override_font_sizes/font_size = 32
-text = "Current Total: 0
-"
+offset_left = 388.0
+offset_top = 57.0
+offset_right = 630.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.16078432, 0.94509804, 0.6117647, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.21568628, 0.6313726, 0.5647059, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 11
+theme_override_constants/shadow_outline_size = 30
+theme_override_font_sizes/font_size = 38
+text = "0"
 
 [node name="d_score" type="Label" parent="." unique_id=2002545233]
-offset_left = 135.0
-offset_top = 194.0
-offset_right = 377.0
-offset_bottom = 287.0
-theme_override_font_sizes/font_size = 32
-text = "Dealer Total: 0
-"
+offset_left = 376.0
+offset_top = 147.0
+offset_right = 618.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(0.8352941, 0.47843137, 0.8901961, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5568628, 0.16470589, 0.78039217, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 14
+theme_override_constants/shadow_outline_size = 32
+theme_override_font_sizes/font_size = 57
+text = "0"
+vertical_alignment = 1
 
 [node name="bet_size_label" type="Label" parent="." unique_id=1301519395]
-offset_left = 4.0
+offset_left = 21.0
 offset_top = 6.0
-offset_right = 420.0
+offset_right = 437.0
 offset_bottom = 99.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0.654902, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_outline_size = 29
 theme_override_font_sizes/font_size = 32
 text = "Wanna bet?
 "
 
 [node name="bet_size_input" type="LineEdit" parent="." unique_id=1594668579]
-offset_left = 46.0
-offset_top = 47.0
-offset_right = 158.0
-offset_bottom = 78.0
+offset_left = 35.0
+offset_top = 55.0
+offset_right = 183.0
+offset_bottom = 114.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_e36ub")
 text = "0"
 placeholder_text = "bet size"
 alignment = 1
@@ -885,6 +930,7 @@ texture = ExtResource("15_7sc4i")
 
 [node name="Bust" type="Sprite2D" parent="." unique_id=332234519]
 visible = false
+z_index = 981
 position = Vector2(559.00006, 77)
 scale = Vector2(0.2, 0.2)
 skew = 0.6143559
@@ -894,18 +940,18 @@ texture = ExtResource("16_80cx4")
 libraries/ = SubResource("AnimationLibrary_boyg6")
 
 [node name="Total" type="Sprite2D" parent="." unique_id=1939381573]
-position = Vector2(469.00003, 91)
-scale = Vector2(0.21, 0.21)
+position = Vector2(299, 84)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("17_boyg6")
 
 [node name="Dealer" type="Sprite2D" parent="." unique_id=615568692]
-position = Vector2(240.00002, 222)
+position = Vector2(253.00002, 199)
 scale = Vector2(0.19384474, 0.14)
 texture = ExtResource("18_e36ub")
 
 [node name="Blind" type="Sprite2D" parent="." unique_id=483193260]
-position = Vector2(708, 80)
-scale = Vector2(0.175, 0.175)
+position = Vector2(823, 51)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("19_hb5m1")
 
 [connection signal="mouse_entered" from="HitArea" to="." method="_on_hit_area_mouse_entered"]

@@ -70,12 +70,12 @@ func gen_blind() -> int:
 	var dr := rng.randi_range(1, 11)
 	var dm := 11
 	blind_num = dr * dm
-	blind.text = "Current Blind: " + str(blind_num)
+	blind.text = "Blind: " + str(blind_num)
 	return blind_num
 
 ## updates player total and money
 func update_hud() -> void:
-	score.text = "Your Total: " + str(total)
+	score.text = str(total)
 	money.text = str(coins) + "$"
 
 ## used to toggle hit,stay,and bet_size input
@@ -184,7 +184,7 @@ func _on_btn_stay_button_down() -> void:
 		if c_sprite != null:
 			dealer_total += get_rank(c_sprite.frame)
 	
-	d_score.text = "Dealer Total: " + str(dealer_total)
+	d_score.text = str(dealer_total)
 	
 	# draw until dealer wins, or busts
 	var w = 0.3
@@ -196,7 +196,7 @@ func _on_btn_stay_button_down() -> void:
 		var card_index := d_hand.get_child_count()
 		spawn_card(d_hand, drawn_id, Vector2(card_index * 30.0 + 150.0, 70.0))
 		dealer_total += get_rank(drawn_id)
-		d_score.text = "dealer Total: " + str(dealer_total)
+		d_score.text = str(dealer_total)
 		await get_tree().create_timer(w).timeout
 		w -= 0.05
 	
@@ -224,7 +224,7 @@ func draw_dealer() -> int:
 		hidden_card = card_drawn
 	else:
 		var dealer_total = get_rank(frame_to_show)
-		d_score.text = "dealer Total: " + str(dealer_total)
+		d_score.text = str(dealer_total)
 		
 	var pos := Vector2(card_index * 30.0 + 150.0, 70.0)
 	spawn_card(d_hand, frame_to_show, pos)
