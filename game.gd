@@ -83,7 +83,7 @@ func gen_blind() -> int:
 	var dr := rng.randi_range(1, 11)
 	var dm := 11
 	blind_num = dr * dm
-	blind.text = "Blind: " + str(blind_num)
+	blind.text = str(blind_num)
 	return blind_num
 
 ## updates player total and money

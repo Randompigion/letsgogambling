@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://u12v0uncyi"]
 
 [ext_resource type="Script" uid="uid://bxyw4u2kf2wmg" path="res://menu.gd" id="1_mae5d"]
-[ext_resource type="Texture2D" uid="uid://b6h4x82ly16vi" path="res://Icons/normal.png" id="2_4hy44"]
+[ext_resource type="Texture2D" uid="uid://b6h4x82ly16vi" path="res://Icons/Normal.png" id="2_4hy44"]
 [ext_resource type="Texture2D" uid="uid://cfrktl8ehjcgi" path="res://Icons/UpTheAnte.png" id="3_ytr4m"]
 [ext_resource type="Material" uid="uid://b0bly3a2eovw8" path="res://bg.tres" id="4_ytr4m"]
 [ext_resource type="Texture2D" uid="uid://bdahsdft10ln7" path="res://Icons/121.png" id="5_ytr4m"]
@@ -67,7 +67,7 @@ texture = ExtResource("6_l48gv")
 [node name="BG" type="AudioStreamPlayer" parent="." unique_id=329686127]
 stream = ExtResource("7_ecwwl")
 autoplay = true
-parameters/looping = false
+parameters/looping = true
 
 [connection signal="pressed" from="Normal" to="." method="_on_normal_pressed"]
 [connection signal="pressed" from="Ante" to="." method="_on_ante_pressed"]
